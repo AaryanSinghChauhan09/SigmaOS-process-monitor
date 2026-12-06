@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# sigmaos-processes — process viewer/manager for SigmaOS.
+# ps/top/kill wrapper: list, sort, filter, kill, tree.
+# Inspired by htop/btop and GNOME System Monitor.
+#
+# Commands:
+#   sigmaos-processes            Top CPU processes (snapshot)
+#   sigmaos-processes top        Live top (requires top/htop)
+#   sigmaos-processes mem        Top memory processes
+#   sigmaos-processes tree PID   Process tree for PID
+#   sigmaos-processes kill PID   Send SIGTERM (or -9 with --force)
+#   sigmaos-processes filter PAT Filter by name/cmdline
+#   -h, --help                   Show this help
+#
+# Exit code: 0 ok, 1 usage error.
+
+set -u
+PROG="sigmaos-processes"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  (none)|cpu       Top 15 CPU processes (snapshot)
+  mem              Top 15 memory processes
+  top              Live top view (htop if present, else top)
+  tree PID         Show process tree rooted at PID
+  kill PID         SIGTERM a process (--force for SIGKILL)
+  filter PAT       Filter processes by name/cmdline
+  -h, --help       Show this help
+EOF
+}
+
+ps_fmt='%{pid}\t%cpu\t%mem\t%etime\t%comm\t%args'
+
+cmd_cpu() {
+    ps -eo "$ps_fmt" --sort=-%cpu 2>/dev/null | head -16
+}
+
+cmd_mem() {
+    ps -eo "$ps_fmt" --sort=-%mem 2>/dev/null | head -16
+}
+
+cmd_top() {
+    if command -v htop >/dev/null 2>&1; then
+        htop
+    elif command -v btop >/dev/null 2>&1; then
+        btop
+    else
+        top
+    fi
+}
+
+cmd_tree() {
+    local pid="${1:-}"
+    [[ -z "$pid" || ! "$pid" =~ ^[0-9]+$ ]] && { echo "Usage: $PROG tree PID" >&2; return 1; }
+    command -v pstree >/dev/null 2>&1 && pstree -pal "$pid" || \
+        ps -o pid,ppid,comm,args --forest -g "$(ps -o sid= -p "$pid" 2>/dev/null | tr -d ' ')" 2>/dev/null | head -30
+}
+
+cmd_kill() {
+    local pid="${1:-}" force="${2:-}"
+    [[ -z "$pid" || ! "$pid" =~ ^[0-9]+$ ]] && { echo "Usage: $PROG kill PID [--force]" >&2; return 1; }
+    kill -0 "$pid" 2>/dev/null || { echo "$PROG: no such process $pid" >&2; return 1; }
+    local sig=TERM
+    [[ "$force" == "--force" || "$force" == "-9" ]] && sig=KILL
+    kill -"$sig" "$pid" && echo "Sent SIG$sig to $pid ($(ps -o comm= -p "$pid" 2>/dev/null))"
+}
+
+cmd_filter() {
+    local pat="${1:-}"
+    [[ -z "$pat" ]] && { echo "Usage: $PROG filter PATTERN" >&2; return 1; }
+    ps -eo pid,%cpu,%mem,etime,comm,args | grep -iE "$pat" | grep -v grep
+}
+
+case "${1:-cpu}" in
+    ""|cpu)     cmd_cpu ;;
+    mem)        cmd_mem ;;
+    top)        cmd_top ;;
+    tree)       shift; cmd_tree "$@" ;;
+    kill|term)  shift; cmd_kill "$@" ;;
+    filter|find) shift; cmd_filter "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac

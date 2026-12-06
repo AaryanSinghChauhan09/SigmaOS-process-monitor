@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-processes"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-processes"
+license = "GPL-3.0-or-later"
+description = "Process viewer — CPU/mem top snapshots, htop/btop launcher, pstree, kill, filter."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["process_management"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; cpu verified"
+next_milestone = ""
