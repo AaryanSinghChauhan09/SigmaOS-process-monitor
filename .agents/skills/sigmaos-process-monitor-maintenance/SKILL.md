@@ -1,6 +1,6 @@
 ---
 name: sigmaos-process-monitor-maintenance
-description: Maintain SigmaOS-process-monitor (sigmaos): Process viewer — CPU/mem top snapshots, htop/btop launcher, pstree, kill, filter.
+description: "Maintain SigmaOS-process-monitor (sigmaos): Process viewer — CPU/mem top snapshots, htop/btop launcher, pstree, kill, filter."
 ---
 
 # SigmaOS-process-monitor Maintenance & Parity Skill
