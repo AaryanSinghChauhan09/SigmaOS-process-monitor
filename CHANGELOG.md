@@ -1,6 +1,7 @@
 # Changelog
 
-## [0.1.0] - 2026-12-06
+## Unreleased
 
 ### Added
-- Initial SigmaOS process-monitor component
+
+- initial process-monitor component (2026-12-06, `145929d`)
