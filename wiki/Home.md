@@ -4,7 +4,7 @@ Process viewer — CPU/mem top snapshots, htop/btop launcher, pstree, kill, filt
 
 ## Overview
 
-`SigmaOS-process-monitor` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-process-monitor` — Process viewer — CPU/mem top snapshots, htop/btop launcher, pstree, kill, filter. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
