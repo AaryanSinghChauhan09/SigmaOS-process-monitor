@@ -2,8 +2,8 @@
 
 - **Description:** Process viewer — CPU/mem top snapshots, htop/btop launcher, pstree, kill, filter.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-processes`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-processes`
 - **Tests:** `tests/` present
 - **Provides:** `process_management`
 
@@ -28,10 +28,6 @@ bash -n clean; cpu verified
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-processes --help
 ```
 
@@ -43,7 +39,8 @@ bash -n clean; cpu verified
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-processes
+./sigmaos-processes
 ```
 
 ## Agent notes
