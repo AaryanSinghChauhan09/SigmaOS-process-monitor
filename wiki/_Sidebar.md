@@ -1,6 +1,7 @@
 ## SigmaOS-process-monitor
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-process-monitor — Development Plan
 - [process-monitor_Wiki](process-monitor_Wiki.md) — SigmaOS-process-monitor Component Wiki
 
 ## Fleet
